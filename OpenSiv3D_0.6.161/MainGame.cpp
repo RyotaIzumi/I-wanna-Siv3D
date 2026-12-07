@@ -224,6 +224,9 @@ namespace Iwanna {
 		if (shouldUpdateHighestEndurance) {
 			return none;
 		}
+		if (lastSelectedChapter == 6) {
+			return Global::startStep_Chapter7 - 1;
+		}
 
 		switch (Clamp(saveData.highestChapter + 1, 1, Global::ChapterCount + 1)) {
 		case 2: return Global::startStep_Chapter2 - 1;

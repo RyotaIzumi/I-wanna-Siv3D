@@ -91,6 +91,20 @@ namespace Iwanna {
 		int32 step = 0;
 		int32 activeChapter = 0;
 
+		struct PartitionLauncher {
+			int32 value;
+			Vec2 center;
+			bool committed = false;
+		};
+		Array<PartitionLauncher> partitionLaunchers;
+		Array<size_t> partitionSelection;
+		Array<size_t> partitionCommitted;
+		int32 partitionWallTimer = 0;
+		int32 partitionErrorTimer = 0;
+		bool partitionDownWasPressed = false;
+		bool partitionCompleted = false;
+		bool partitionTimedOut = false;
+
 		// Chapter 9: Hamilton Path prototype
 		Array<Vec3> chapter9Platforms;
 		Array<std::pair<int32, int32>> chapter9Edges;
@@ -148,6 +162,9 @@ namespace Iwanna {
 		void drawChapter4SightForeground() const;
 		void drawChapter4SightInnerMask() const;
 		void drawChapter4OpeningFlash() const;
+		void resetChapter6Partition();
+		void updateChapter6Partition(const ReplayInputFrame& input);
+		void drawChapter6Partition() const;
 		void resetChapter9HamiltonPath(bool regenerateLayout = false);
 		void drawChapter9HamiltonPath() const;
 	public:
@@ -189,7 +206,6 @@ namespace Iwanna {
 		void chapter3();
 		void chapter4();
 		void chapter5();
-		void chapter6();
 		void chapter9(const ReplayInputFrame& input);
 
 		//cherry生成パターン

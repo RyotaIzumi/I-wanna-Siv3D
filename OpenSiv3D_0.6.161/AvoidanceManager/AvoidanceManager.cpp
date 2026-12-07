@@ -37,6 +37,9 @@ namespace Iwanna {
 			requestChapterTransitionFade(chapterTransitionFadeDurationStep);
 		}
 
+		if (chapter == 6) {
+			resetChapter6Partition();
+		}
 		if (chapter == 9) {
 			resetChapter9HamiltonPath(true);
 		}
@@ -165,6 +168,10 @@ namespace Iwanna {
 			addFloorBlockSettings(settings.blocks, Vec2{ 10,15 });
 			break;
 		case 6:
+			settings.playerPos = Vec2{ 64, 550 };
+			settings.mikuPos = Vec2{ 1800, 352 };
+			settings.backgroundColor = ColorF{ 0.065, 0.085, 0.14 };
+			addPeripheryBlockSettings(settings.blocks);
 			settings.isInfiniteJumpMode = true;
 			break;
 		case 9:
@@ -230,6 +237,13 @@ namespace Iwanna {
 	}
 
 	void AvoidanceManager::update(const ReplayInputFrame& input) {
+		if (activeChapter == 6 && Global::startStep_Chapter7 <= step && !partitionCompleted) {
+			step = Global::startStep_Chapter7 - 1;
+			partitionTimedOut = true;
+			if (!gameObjects.player->getIsDead()) {
+				gameObjects.player->playerDead();
+			}
+		}
 		const int32 chapter = getChapterFromStep(step);
 		if (chapter != activeChapter) {
 			setUpObjects(chapter);
@@ -246,7 +260,6 @@ namespace Iwanna {
 		case 3: chapter3(); break;
 		case 4: chapter4(); break;
 		case 5: chapter5(); break;
-		case 6: chapter6(); break;
 		default: break;
 		}
 
@@ -336,11 +349,16 @@ namespace Iwanna {
 		for (auto& b : bullets) {
 			auto nearObjs = stockBulletsNearGameObjects.query(b->getBroadRect());
 			for (auto* obj : nearObjs) {
-				b->onCollision(*obj);
+				if (chapter != 6 || b->intersects(*obj)) {
+					b->onCollision(*obj);
+				}
 			}
 			b->onCollision(*miku);
 		}
 
+		if (chapter == 6) {
+			updateChapter6Partition(input);
+		}
 		miku->update();
 		
 		//弾丸削除
@@ -442,6 +460,10 @@ namespace Iwanna {
 			drawChapter4SightOuterMask();
 			drawChapter4SightForeground();
 			drawChapter4SightInnerMask();
+		}
+
+		if (activeChapter == 6) {
+			drawChapter6Partition();
 		}
 
 		const double fadeAlpha = getChapterTransitionFadeAlpha();
