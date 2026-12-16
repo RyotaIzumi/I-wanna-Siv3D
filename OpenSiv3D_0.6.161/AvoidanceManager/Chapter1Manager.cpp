@@ -1,4 +1,5 @@
 ﻿#include "AvoidanceManager.h"
+#include "SniperSight.h"
 #include <array>
 #include <cmath>
 #include <utility>
@@ -23,24 +24,11 @@ namespace {
 
 	const Chapter1GridSettings chapter1GridSettings{};
 
-	struct Chapter1SniperSightSettings {
-		String textureName = U"sprCherryAllWhite";
-		double radius = 58.0;
-		int32 circleCherryCount = 50;
-		double crossSpacing = 5.0;
-		double crossExtend = 10.0;
-		double outerScale = 0.5;
-		double crossScale = 0.2;
-		double centerScale = 0.55;
-		double rotationSpeed = 0.04;
-		int32 rotationStartStep = 15;
+	struct Chapter1SniperSightSettings : Iwanna::SniperSightStyle {
 		int32 fadeOutStartStep = 318;
 		int32 fadeOutStep = 15;
-		int32 appearanceStep = 15;
 		int32 firstActionStep = 15;
 		int32 actionIntervalStep = 12;
-		int32 pulseDurationStep = 10;
-		double pulseScale = 1.28;
 		int32 sightMoveDurationStep = 12;
 		double screenShakeAmplitude = 6.0;
 		int32 screenShakeDurationStep = 18;
@@ -53,8 +41,6 @@ namespace {
 		double panelMaxRotationSpeed = 0.15;
 		ColorF panelHitColor = ColorF{ 1.0, 0.0, 0.0, 1.0 };
 		int32 panelHitColorFadeStep = 10;
-		ColorF outerColor = ColorF{ 0.5, 0.95 };
-		ColorF crossColor = ColorF{ 0.5, 0.95 };
 		int32 sightCount = 3;
 		Array<int32> initialCandidateSquareIndices = { 0, 1, 2, 3, 5, 6, 7, 8 };
 		Array<int32> moveCandidateSquareIndices = { 0, 1, 2, 3, 4, 5, 6, 7, 8 };
@@ -799,62 +785,6 @@ namespace {
 			chapter1GridPoints[row + 1][column + 1],
 			0.5,
 			0.5);
-	}
-
-	void drawChapter1SniperSightAt(
-		const Vec2& center,
-		const ColorF& centerColor,
-		double sizeRate,
-		int32 localStep,
-		double alphaRate) {
-
-		const auto& settings = chapter1SniperSightSettings;
-		const double appearanceRate = Iwanna::applyEasing(
-			Iwanna::EasingMoveType::EaseOut,
-			localStep / static_cast<double>(Max(settings.appearanceStep, 1)));
-		const double visibleRadius = settings.radius * appearanceRate * sizeRate;
-		const double lineRadius = (settings.radius + settings.crossExtend) * appearanceRate * sizeRate;
-		const auto texture = TextureAsset(settings.textureName);
-		const int32 activeLocalStep = (0 <= chapter1MotionStopStep)
-			? Min(localStep, chapter1MotionStopStep)
-			: localStep;
-		const int32 rotationStep = Max(activeLocalStep - settings.rotationStartStep, 0);
-		const double rotation = rotationStep * settings.rotationSpeed;
-		const auto rotate = [rotation](const Vec2& v) {
-			const double c = Math::Cos(rotation);
-			const double s = Math::Sin(rotation);
-			return Vec2{
-				v.x * c - v.y * s,
-				v.x * s + v.y * c,
-			};
-		};
-
-		ColorF outerColor = settings.outerColor;
-		ColorF crossColor = settings.crossColor;
-		ColorF visibleCenterColor = centerColor;
-		outerColor.a *= alphaRate;
-		crossColor.a *= alphaRate;
-		visibleCenterColor.a *= alphaRate;
-
-		for (int32 i = 0; i < settings.circleCherryCount; ++i) {
-			const double angle = 6.283185307179586 * i / Max(settings.circleCherryCount, 1) + rotation;
-			const Vec2 pos = center + Vec2{ Math::Cos(angle), Math::Sin(angle) } * visibleRadius;
-			texture.scaled(settings.outerScale).drawAt(pos, outerColor);
-		}
-
-		for (double offset = -(settings.radius + settings.crossExtend); offset <= settings.radius + settings.crossExtend; offset += settings.crossSpacing) {
-			if (Abs(offset) <= settings.crossSpacing * 0.5) {
-				continue;
-			}
-
-			const double visibleOffset = offset * appearanceRate * sizeRate;
-			if (Abs(visibleOffset) <= lineRadius) {
-				texture.scaled(settings.crossScale).drawAt(center + rotate(Vec2{ visibleOffset, 0.0 }), crossColor);
-				texture.scaled(settings.crossScale).drawAt(center + rotate(Vec2{ 0.0, visibleOffset }), crossColor);
-			}
-		}
-
-		texture.scaled(settings.centerScale * sizeRate).drawAt(center, visibleCenterColor);
 	}
 
 	int32 getChapter1SightActionStep(int32 actionIndex) {
@@ -1733,7 +1663,7 @@ namespace Iwanna {
 			const Vec2 center = getChapter1SightCenter(i, localStep);
 			const ColorF centerColor = settings.centerColors[i % settings.centerColors.size()];
 			const double sizeRate = getChapter1SightPulseSizeRate(i, localStep);
-			drawChapter1SniperSightAt(center, centerColor, sizeRate, localStep, alphaRate);
+			drawSniperSightAt(settings, center, centerColor, sizeRate, localStep, alphaRate, chapter1MotionStopStep);
 		}
 	}
 

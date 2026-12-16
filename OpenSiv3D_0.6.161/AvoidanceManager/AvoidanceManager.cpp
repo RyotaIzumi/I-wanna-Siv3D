@@ -28,8 +28,10 @@ namespace Iwanna {
 
 		// 一部変数の初期化
 		activeChapter = chapter;
+		if (chapter == 5) chapter5Script.reset();
 		isGenerateBloods = false;
 		previousStep = -1;
+		resetScreenEffects();
 		screenShakeActive = false;
 		screenShakeStopwatch.reset();
 
@@ -87,6 +89,7 @@ namespace Iwanna {
 		activeChapter = 0;
 		step = 0;
 		previousStep = -1;
+		resetScreenEffects();
 		isGenerateBloods = false;
 		screenShakeActive = false;
 		screenShakeStopwatch.reset();
@@ -388,6 +391,7 @@ namespace Iwanna {
 	void AvoidanceManager::draw() const {
 		if (activeChapter == 9) {
 			drawChapter9HamiltonPath();
+			drawScreenEffects();
 			return;
 		}
 
@@ -426,6 +430,9 @@ namespace Iwanna {
 			drawChapter2SatBarrageMasks();
 			drawChapter1OpeningFade();
 			drawChapter1SniperSights();
+			if (activeChapter == 5 && step >= Global::startStep_Chapter5 + Chapter5Script::openingEnd) {
+				chapter5Script.draw(step - Global::startStep_Chapter5);
+			}
 
 			for (auto* obj : sortedDrawList) {
 				if (chapter2SatBarrageFrontDepth <= obj->getDepth()) {
@@ -452,6 +459,57 @@ namespace Iwanna {
 		}
 
 		drawChapter4OpeningFlash();
+		drawScreenEffects();
+	}
+
+	void AvoidanceManager::resetScreenEffects() {
+		screenFade = {};
+		screenFlash = {};
+	}
+
+	void AvoidanceManager::blackout() {
+		setScreenColor(Palette::Black);
+	}
+
+	void AvoidanceManager::clearBlackout() {
+		screenFade = {};
+	}
+
+	void AvoidanceManager::setScreenColor(ColorF color) {
+		screenFade = { color, step, 0, false };
+	}
+
+	void AvoidanceManager::fadeIn(int32 durationStep, ColorF color) {
+		screenFade = { color, step, durationStep, true };
+	}
+
+	void AvoidanceManager::fadeOut(int32 durationStep, ColorF color) {
+		screenFade = { color, step, durationStep, false };
+	}
+
+	void AvoidanceManager::flash(int32 durationStep, ColorF color) {
+		screenFlash = { color, step, durationStep, true };
+	}
+
+	void AvoidanceManager::drawScreenEffects() const {
+		const auto drawLayer = [&](const ScreenLayer& layer, EasingMoveType easing) {
+			if (layer.color.a <= 0.0 || step < layer.start) return;
+
+			const int32 age = step - layer.start;
+			const double progress = (age >= layer.duration) ? 1.0
+				: applyEasing(easing, static_cast<double>(age) / layer.duration);
+			ColorF color = layer.color;
+			color.a *= layer.reveal ? 1.0 - progress : progress;
+			if (color.a > 0.0) {
+				Rect{ 0, 0, Global::windowWidth, Global::windowHeight }.draw(color);
+			}
+		};
+		drawLayer(screenFade, EasingMoveType::EaseInOut);
+		// Show the opening sights above black and below the flash until the fade ends.
+		if (activeChapter == 5 && step < Global::startStep_Chapter5 + Chapter5Script::openingEnd) {
+			chapter5Script.draw(step - Global::startStep_Chapter5);
+		}
+		drawLayer(screenFlash, EasingMoveType::EaseOut);
 	}
 
 	double AvoidanceManager::getScreenShakeOffset() const {

@@ -1,4 +1,5 @@
 #pragma once
+#include "Chapter5Patterns.h"
 
 namespace Iwanna {
 	class AvoidanceManager;
@@ -6,7 +7,13 @@ namespace Iwanna {
 
 	// Owns the chapter schedule; patterns and individual movement live elsewhere.
 	class Chapter5Script {
+		Array<Chapter5Patterns::SightSettings> sights;
 	public:
-		void update(AvoidanceManager& manager, const Timeline& timeline) const;
+		static constexpr int32 revealStep = 30;
+		static constexpr int32 fadeSteps = 8;
+		static constexpr int32 openingEnd = revealStep + fadeSteps;
+		void reset();
+		void draw(int32 localStep) const;
+		void update(AvoidanceManager& manager, const Timeline& timeline);
 	};
 }

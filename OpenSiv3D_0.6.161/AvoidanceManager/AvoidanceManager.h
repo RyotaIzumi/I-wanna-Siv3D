@@ -114,6 +114,17 @@ namespace Iwanna {
 		double screenShakeFrequency = 1.0;
 
 		// チャプター遷移フェード関連
+		struct ScreenLayer {
+			ColorF color{ 0.0, 0.0 };
+			int32 start = 0;
+			int32 duration = 0;
+			bool reveal = false;
+		};
+		ScreenLayer screenFade;
+		ScreenLayer screenFlash;
+		void drawScreenEffects() const;
+		void resetScreenEffects();
+
 		bool chapterTransitionFadeActive = false;
 		Stopwatch chapterTransitionFadeStopwatch;
 		int32 chapterTransitionFadeDurationStep = 40;
@@ -165,6 +176,14 @@ namespace Iwanna {
 		void draw() const;
 		void setStep(int32 newStep);
 		int32 getActiveChapter() const;
+		// Music steps. Fade and flash are independent; flash is drawn on top.
+		void blackout();
+		void clearBlackout();
+		void setScreenColor(ColorF color);
+		void fadeIn(int32 durationStep, ColorF color = Palette::Black);
+		void fadeOut(int32 durationStep, ColorF color = Palette::Black);
+		void flash(int32 durationStep, ColorF color = Palette::White);
+
 		void requestScreenShake(
 			double amplitude = 6.0,
 			int32 durationStep = 18,

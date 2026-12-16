@@ -14,6 +14,8 @@ namespace Iwanna {
 			, currentStep(current) {
 		}
 
+		int32 getCurrentStep() const { return currentStep; }
+
 		void at(int32 eventStep, const std::function<void()>& action) const {
 			if (previousStep < eventStep && eventStep <= currentStep) {
 				action();

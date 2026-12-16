@@ -373,6 +373,7 @@
     <ClInclude Include="Audio\AudioAsset.h" />
     <ClInclude Include="AvoidanceManager\AvoidanceManager.h" />
     <ClInclude Include="AvoidanceManager\EasingMove.h" />
+    <ClInclude Include="AvoidanceManager\SniperSight.h" />
     <ClInclude Include="AvoidanceManager\Timeline.h" />
     <ClInclude Include="AvoidanceManager\Chapter5\Chapter5Script.h" />
     <ClInclude Include="AvoidanceManager\Chapter5\Chapter5Patterns.h" />
