@@ -31,6 +31,8 @@ namespace Iwanna {
 		int32 startStep = 0;
 		int32 fps = Global::FPS;
 		uint64 randomSeed = 0;
+		// State immediately before the first update that enters each subsequent chapter.
+		HashTable<int32, DefaultRNG::State_t> chapterRng;
 		Global::Difficulty difficulty = Global::Difficulty::Unselected;
 		String recordedAt;
 		String screenshotPath;

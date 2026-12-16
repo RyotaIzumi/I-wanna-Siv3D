@@ -268,7 +268,7 @@ namespace Iwanna {
 			if (bullets.size() < bulletMaxNum) {
 				bullets << std::make_shared<Bullet>(player->pos, player->getDirection() == Global::Direction::RIGHT ? bulletSpeed : -bulletSpeed);
 				markDrawListDirty();
-				AudioAsset(Sound::SHOOT).playOneShot(Global::seVolume);
+				if (Global::seVolume > 0.0) AudioAsset(Sound::SHOOT).playOneShot(Global::seVolume);
 			}
 			player->setIsGenerateBullet(false);
 		}
@@ -584,7 +584,7 @@ namespace Iwanna {
 			if (bullets.size() < bulletMaxNum) {
 				bullets << std::make_shared<Bullet>(player->pos, player->getDirection() == Global::Direction::RIGHT ? bulletSpeed : -bulletSpeed);
 				markDrawListDirty();
-				AudioAsset(Sound::SHOOT).playOneShot(Global::seVolume);
+				if (Global::seVolume > 0.0) AudioAsset(Sound::SHOOT).playOneShot(Global::seVolume);
 			}
 			player->setIsGenerateBullet(false);
 		}

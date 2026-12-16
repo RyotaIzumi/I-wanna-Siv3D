@@ -5,7 +5,7 @@
 namespace {
 	constexpr const char* ReplayFilePath = "replays.dat";
 	constexpr uint32 ReplayFileMagic = 0x52505749;
-	constexpr uint32 ReplayFileVersion = 4;
+	constexpr uint32 ReplayFileVersion = 5;
 	constexpr uint32 MaxStoredFrames = 60 * 60 * Global::FPS;
 
 	int32 getChapterFromStep(int32 step) {
@@ -41,6 +41,20 @@ namespace {
 		if (!readValue(reader, replay.startStep)
 			|| !readValue(reader, replay.fps) || !readValue(reader, replay.randomSeed)
 			|| !readValue(reader, difficulty) || !readValue(reader, dateSize) || 64 < dateSize) return false;
+
+		if (version >= 5) {
+			uint32 count = 0;
+			if (!readValue(reader, count) || count > Global::ChapterCount) return false;
+			for (uint32 i = 0; i < count; ++i) {
+				int32 chapter = 0;
+				DefaultRNG::State_t rng{};
+				if (!readValue(reader, chapter) || chapter <= replay.chapter || chapter > Global::ChapterCount
+					|| !readValue(reader, rng.state) || !readValue(reader, rng.idx)
+					|| rng.idx < 0 || rng.idx > static_cast<int32>(sizeof(rng.state) / sizeof(uint32))
+					|| (rng.idx % 2) != 0) return false;
+				replay.chapterRng.emplace(chapter, rng);
+			}
+		}
 
 		std::string recordedAt(dateSize, '\0');
 		if (dateSize != 0 && !reader.read(recordedAt.data(), dateSize)) return false;
@@ -94,6 +108,12 @@ namespace {
 		writeValue(writer, static_cast<int32>(replay.difficulty));
 		const std::string recordedAt = Unicode::ToUTF8(replay.recordedAt);
 		writeValue(writer, static_cast<uint32>(recordedAt.size()));
+		writeValue(writer, static_cast<uint32>(replay.chapterRng.size()));
+		for (const auto& [chapter, rng] : replay.chapterRng) {
+			writeValue(writer, chapter);
+			writeValue(writer, rng.state);
+			writeValue(writer, rng.idx);
+		}
 		writer.write(recordedAt.data(), recordedAt.size());
 		const std::string screenshotPath = Unicode::ToUTF8(replay.screenshotPath);
 		writeValue(writer, static_cast<uint32>(screenshotPath.size()));
@@ -130,11 +150,13 @@ namespace Iwanna {
 	void ReplayManager::cancelRecording() { recording = false; recordingReplay = ReplayData{}; }
 	void ReplayManager::recordFrame(const ReplayInputFrame& input, int32 step) {
 		if (!recording) return;
+		const int32 chapter = getChapterFromStep(step);
+		if (chapter > recordingReplay.highestReachedChapter) {
+			recordingReplay.chapterRng.emplace(chapter, GetDefaultRNG().serialize());
+			recordingReplay.highestReachedChapter = chapter;
+		}
 		recordingReplay.frames << input;
 		recordingReplay.frameSteps << step;
-		recordingReplay.highestReachedChapter = Max(
-			recordingReplay.highestReachedChapter,
-			getChapterFromStep(step));
 	}
 	void ReplayManager::finishRecording() {
 		if (!recording || !recordingReplay.isValid()) { cancelRecording(); return; }
@@ -206,6 +228,18 @@ namespace Iwanna {
 		slowFrameSkip = false;
 		Reseed(playbackReplay.randomSeed);
 	}
+	void ReplayManager::cacheChapterRng(int32 chapter) {
+		const auto& state = GetDefaultRNG().serialize();
+		for (auto* list : { &replayHistory, &favoriteReplays }) {
+			for (auto& replay : *list) {
+				if (replay.randomSeed == playbackReplay.randomSeed && replay.recordedAt == playbackReplay.recordedAt) {
+					replay.chapterRng.emplace(chapter, state);
+				}
+			}
+		}
+		save();
+	}
+
 	const ReplayData& ReplayManager::getPlaybackReplay() const { return playbackReplay; }
 	bool ReplayManager::hasPlaybackFrame() const { return playbackReplay.isValid() && static_cast<size_t>(playbackFrame) < playbackReplay.frames.size(); }
 	const ReplayInputFrame& ReplayManager::getPlaybackInput() const { return playbackReplay.frames[playbackFrame]; }

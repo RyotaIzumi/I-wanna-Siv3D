@@ -41,6 +41,7 @@ namespace Iwanna {
 		void removeFavoriteReplay(size_t index);
 
 		void beginPlayback(const ReplayData& replay);
+		void cacheChapterRng(int32 chapter);
 		const ReplayData& getPlaybackReplay() const;
 		bool hasPlaybackFrame() const;
 		const ReplayInputFrame& getPlaybackInput() const;

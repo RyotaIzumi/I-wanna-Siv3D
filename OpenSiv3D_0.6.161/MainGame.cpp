@@ -157,12 +157,33 @@ namespace Iwanna {
 		practiceLimitStep = none;
 		replayManager.beginPlayback(replay);
 		Global::difficulty = replay.difficulty;
-		avoidanceManager.setUpObjects(replay.chapter);
 		const int32 startStep = getChapterStartStep(startChapter);
+		const auto checkpoint = replay.chapterRng.find(startChapter);
+		const bool rebuild = startChapter > replay.chapter && checkpoint == replay.chapterRng.end();
+		if (rebuild) {
+			// Legacy recordings only stored the initial seed.
+			avoidanceManager.setUpObjects(replay.chapter);
+		}
+		const double previousVolume = Global::seVolume;
+		if (rebuild) Global::seVolume = 0.0;
 		while (replayManager.hasPlaybackFrame() && replayManager.getPlaybackStep() < startStep) {
-			avoidanceManager.setStep(replayManager.getPlaybackStep());
-			avoidanceManager.update(replayManager.getPlaybackInput());
+			if (rebuild) {
+				avoidanceManager.setStep(replayManager.getPlaybackStep());
+				avoidanceManager.update(replayManager.getPlaybackInput());
+			}
 			replayManager.advancePlaybackFrame();
+		}
+		if (rebuild) {
+			Global::seVolume = previousVolume;
+			replayManager.cacheChapterRng(startChapter);
+		}
+		else if (checkpoint != replay.chapterRng.end()) {
+			GetDefaultRNG().deserialize(checkpoint->second);
+		}
+		avoidanceManager.setUpObjects(startChapter);
+		// Include opening timeline events even when the first recorded step skipped the boundary.
+		if (startChapter > replay.chapter) {
+			avoidanceManager.setStep(startStep - 1);
 		}
 		audio = AudioAsset{ U"sndHibana" };
 		audio.setVolume(saveData.bgmVolume);
