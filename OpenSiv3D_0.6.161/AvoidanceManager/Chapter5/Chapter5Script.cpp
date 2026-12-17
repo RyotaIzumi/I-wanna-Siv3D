@@ -1,9 +1,11 @@
 ﻿#include "Chapter5Script.h"
+#include "Chapter5Objects/ObjSpiral.h"
 #include "Chapter5Patterns.h"
 #include "../AvoidanceManager.h"
 
 namespace Iwanna {
 	void Chapter5Script::reset() {
+		spiralID = {};
 		const Vec2 center{ Global::windowWidth * 0.5, Global::windowHeight * 0.5 };
 		constexpr int32 initialMoveSteps = 10;
 		sights = Chapter5Patterns::makeSightRing(center, 160.0, 0, 10, initialMoveSteps,
@@ -29,14 +31,22 @@ namespace Iwanna {
 		}
 	}
 
-	void Chapter5Script::update(AvoidanceManager& manager, const Timeline& timeline) {
+	void Chapter5Script::update(AvoidanceManager& manager, const Timeline& timeline, InstanceManager& instances) {
 		// Advance with the previous settings before applying this step's events.
 		for (auto& sight : sights) {
 			sight.update(timeline.getCurrentStep());
 		}
 
 		// Schedule times are music steps relative to the start of Chapter 5.
-		// Start 2260 step
+		constexpr bool enableSpiralSample = false;
+		if constexpr (enableSpiralSample) {
+			timeline.at(100, [&]() {
+				spiralID = instances.instanceCreate<ObjSpiral>(400, 160);
+			});
+			timeline.at(300, [&]() {
+				instances.instanceDestroy(spiralID);
+			});
+		}
 		timeline.at(0, [&]() {
 			manager.fadeOut(0);
 		});

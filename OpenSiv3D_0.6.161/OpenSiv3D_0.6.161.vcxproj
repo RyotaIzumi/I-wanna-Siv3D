@@ -487,4 +487,13 @@
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
+  <ItemGroup>
+    <ClInclude Include="AvoidanceManager\InstanceSystem\InstanceID.h" />
+    <ClInclude Include="AvoidanceManager\InstanceSystem\InstanceContext.h" />
+    <ClInclude Include="AvoidanceManager\InstanceSystem\GameInstance.h" />
+    <ClInclude Include="AvoidanceManager\InstanceSystem\InstanceManager.h" />
+    <ClCompile Include="AvoidanceManager\InstanceSystem\InstanceManager.cpp" />
+    <ClInclude Include="AvoidanceManager\Chapter5\Chapter5Objects\ObjSpiral.h" />
+    <ClCompile Include="AvoidanceManager\Chapter5\Chapter5Objects\ObjSpiral.cpp" />
+  </ItemGroup>
 </Project>

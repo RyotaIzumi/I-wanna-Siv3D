@@ -1,4 +1,5 @@
 ﻿#include "AvoidanceManager.h"
+#include "../GameObject/Cherries/Chapter5/Chapter5CherryBehaviors.h"
 #include "../Audio/AudioAsset.h"
 
 namespace Iwanna {
@@ -12,6 +13,7 @@ namespace Iwanna {
 	}
 
 	void AvoidanceManager::setUpObjects(int32 chapter) {
+		instances.reset();
 		const bool shouldStartChapterTransitionFade =
 			(activeChapter != 0 && activeChapter != chapter && chapter != 4);
 
@@ -45,6 +47,7 @@ namespace Iwanna {
 	}
 
 	void AvoidanceManager::setUpTutorialObjects() {
+		instances.reset();
 		gameObjects.player = std::make_shared<Player>();
 
 		stockNearGameObjects.clear();
@@ -253,6 +256,12 @@ namespace Iwanna {
 		default: break;
 		}
 
+		instances.update({ [this](double x, double y, double speed, double angle) {
+			Cherry::Settings settings;
+			settings.behavior = Chapter5CherryBehaviors::makeLinear(speed, angle);
+			createCherry(Vec2{ x, y }, settings);
+		} });
+
 		// ----- update関連 -----
 		auto& player = gameObjects.player;
 		auto& bullets = gameObjects.bullets;
@@ -430,6 +439,7 @@ namespace Iwanna {
 			drawChapter2SatBarrageMasks();
 			drawChapter1OpeningFade();
 			drawChapter1SniperSights();
+			instances.draw();
 			if (activeChapter == 5 && step >= Global::startStep_Chapter5 + Chapter5Script::openingEnd) {
 				chapter5Script.draw(step - Global::startStep_Chapter5);
 			}

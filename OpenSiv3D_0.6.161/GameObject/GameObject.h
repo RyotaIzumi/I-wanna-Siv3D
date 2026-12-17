@@ -17,7 +17,8 @@ namespace Iwanna {
 		Miku,
 		Warp,
 		Sign,
-		Item
+		Item,
+		Instance
 	};
 
 	namespace DrawDepth {
@@ -65,13 +66,14 @@ namespace Iwanna {
 		}
 
 		RectF getBroadRect() const {
+			if (!hitBox) return RectF{};
 			if (auto r = hitBox->getRect()) return *r;
 			if (auto c = hitBox->getCircle()) return c->boundingRect();
 			return RectF{};
 		}
 
 		bool intersects(const GameObject& other) const {
-			return hitBox->intersects(*other.hitBox);
+			return hitBox && other.hitBox && hitBox->intersects(*other.hitBox);
 		}
 
 		//speedとdirectionからhspeedとvspeedを計算

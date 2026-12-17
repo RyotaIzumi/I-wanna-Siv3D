@@ -1012,4 +1012,31 @@
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Header Files\InstanceSystem" />
+    <Filter Include="Source Files\InstanceSystem" />
+    <Filter Include="Header Files\Chapter5\Chapter5Objects" />
+    <Filter Include="Source Files\Chapter5\Chapter5Objects" />
+    <ClInclude Include="AvoidanceManager\InstanceSystem\InstanceID.h">
+      <Filter>Header Files\InstanceSystem</Filter>
+    </ClInclude>
+    <ClInclude Include="AvoidanceManager\InstanceSystem\InstanceContext.h">
+      <Filter>Header Files\InstanceSystem</Filter>
+    </ClInclude>
+    <ClInclude Include="AvoidanceManager\InstanceSystem\GameInstance.h">
+      <Filter>Header Files\InstanceSystem</Filter>
+    </ClInclude>
+    <ClInclude Include="AvoidanceManager\InstanceSystem\InstanceManager.h">
+      <Filter>Header Files\InstanceSystem</Filter>
+    </ClInclude>
+    <ClCompile Include="AvoidanceManager\InstanceSystem\InstanceManager.cpp">
+      <Filter>Source Files\InstanceSystem</Filter>
+    </ClCompile>
+    <ClInclude Include="AvoidanceManager\Chapter5\Chapter5Objects\ObjSpiral.h">
+      <Filter>Header Files\Chapter5\Chapter5Objects</Filter>
+    </ClInclude>
+    <ClCompile Include="AvoidanceManager\Chapter5\Chapter5Objects\ObjSpiral.cpp">
+      <Filter>Source Files\Chapter5\Chapter5Objects</Filter>
+    </ClCompile>
+  </ItemGroup>
 </Project>
