@@ -1,10 +1,12 @@
-#pragma once
+﻿#pragma once
 #include "../../../../GameObject/CherryScript.h"
 
 namespace Iwanna {
-	struct ObjGravityCherry : CherryScript {
-		double verticalSpeed = 0;
+
+	class ShootUpFiveCherryCh5 : public CherryScript {
+	public:
 		void create(Cherry& self);
 		void step(Cherry& self);
 	};
+
 }

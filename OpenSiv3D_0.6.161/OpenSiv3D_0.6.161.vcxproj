@@ -87,6 +87,9 @@
     <PostBuildEvent>
       <Command>xcopy /I /D /Y "$(OutDir)$(TargetFileName)" "$(ProjectDir)App"</Command>
     </PostBuildEvent>
+    <PreBuildEvent>
+      <Command>powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)Tools\GenerateObjectHeaders.ps1"</Command>
+    </PreBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
@@ -116,6 +119,9 @@
     <PostBuildEvent>
       <Command>xcopy /I /D /Y "$(OutDir)$(TargetFileName)" "$(ProjectDir)App"</Command>
     </PostBuildEvent>
+    <PreBuildEvent>
+      <Command>powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)Tools\GenerateObjectHeaders.ps1"</Command>
+    </PreBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Audio\AudioAsset.cpp" />
@@ -124,11 +130,12 @@
     <ClCompile Include="AvoidanceManager\Chapter2Manager.cpp" />
     <ClCompile Include="AvoidanceManager\Chapter4Manager.cpp" />
     <ClCompile Include="AvoidanceManager\Chapter5Manager.cpp" />
+    <ClCompile Include="AvoidanceManager\Chapter5\Chapter5Objects\Cherries\ShootUpFiveCherryCh5.cpp" />
     <ClCompile Include="AvoidanceManager\Chapter5\Chapter5Script.cpp" />
     <ClCompile Include="AvoidanceManager\Chapter5\Chapter5Patterns.cpp" />
     <ClCompile Include="GameObject\Cherries\Chapter5\Chapter5CherryBehaviors.cpp" />
     <ClCompile Include="AvoidanceManager\Chapter6Manager.cpp" />
-	<ClCompile Include="AvoidanceManager\Chapter9Manager.cpp" />
+    <ClCompile Include="AvoidanceManager\Chapter9Manager.cpp" />
     <ClCompile Include="AvoidanceManager\CherryPatternManagers\GeneralPurposePatterns.cpp" />
     <ClCompile Include="AvoidanceManager\Chapter3Manager.cpp" />
     <ClCompile Include="GameObject\Block.cpp" />
@@ -345,6 +352,7 @@
     <None Include="App\example\toml\config.toml" />
     <None Include="App\example\toml\test.toml" />
     <None Include="App\example\zip\zip_test.zip" />
+    <None Include="Tools\GenerateObjectHeaders.ps1" />
   </ItemGroup>
   <ItemGroup>
     <Media Include="App\example\shot.mp3" />
@@ -372,6 +380,7 @@
     <ClInclude Include="60FPSwithAutoFrameSkip.h" />
     <ClInclude Include="Audio\AudioAsset.h" />
     <ClInclude Include="AvoidanceManager\AvoidanceManager.h" />
+    <ClInclude Include="AvoidanceManager\Chapter5\Chapter5Objects\Cherries\ShootUpFiveCherryCh5.h" />
     <ClInclude Include="AvoidanceManager\EasingMove.h" />
     <ClInclude Include="AvoidanceManager\SniperSight.h" />
     <ClInclude Include="AvoidanceManager\Timeline.h" />
@@ -493,13 +502,13 @@
     <ClInclude Include="AvoidanceManager\InstanceSystem\GameInstance.h" />
     <ClInclude Include="AvoidanceManager\InstanceSystem\InstanceManager.h" />
     <ClCompile Include="AvoidanceManager\InstanceSystem\InstanceManager.cpp" />
-    <ClInclude Include="AvoidanceManager\Chapter5\Chapter5Objects\ObjSpiral.h" />
-    <ClCompile Include="AvoidanceManager\Chapter5\Chapter5Objects\ObjSpiral.cpp" />
+    <ClInclude Include="AvoidanceManager\Chapter5\Chapter5Objects\Cherries\Sample\ObjSpiral.h" />
+    <ClCompile Include="AvoidanceManager\Chapter5\Chapter5Objects\Cherries\Sample\ObjSpiral.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="GameObject\CherryScript.h" />
-    <ClInclude Include="AvoidanceManager\Chapter5\Chapter5Objects\Cherries\ObjGravityCherry.h" />
-    <ClCompile Include="AvoidanceManager\Chapter5\Chapter5Objects\Cherries\ObjGravityCherry.cpp" />
+    <ClInclude Include="AvoidanceManager\Chapter5\Chapter5Objects\Cherries\Sample\ObjGravityCherry.h" />
+    <ClCompile Include="AvoidanceManager\Chapter5\Chapter5Objects\Cherries\Sample\ObjGravityCherry.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AvoidanceManager\Chapter5\Chapter5Objects\ObjOpeningSight.h" />

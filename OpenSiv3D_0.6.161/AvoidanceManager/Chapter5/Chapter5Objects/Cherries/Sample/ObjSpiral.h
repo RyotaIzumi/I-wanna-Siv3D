@@ -1,5 +1,5 @@
-#pragma once
-#include "../../InstanceSystem/InstanceManager.h"
+﻿#pragma once
+#include "../../../../InstanceSystem/InstanceManager.h"
 
 namespace Iwanna {
 	class ObjSpiral final : public GameInstance {

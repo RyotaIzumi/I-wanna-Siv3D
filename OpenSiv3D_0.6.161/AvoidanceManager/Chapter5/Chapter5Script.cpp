@@ -1,7 +1,5 @@
 ﻿#include "Chapter5Script.h"
-#include "Chapter5Objects/ObjOpeningSight.h"
-#include "Chapter5Objects/ObjSpiral.h"
-#include "Chapter5Objects/Cherries/ObjGravityCherry.h"
+#include "Chapter5Objects.generated.h"
 #include "Chapter5Patterns.h"
 #include "../AvoidanceManager.h"
 
@@ -21,7 +19,7 @@ namespace Iwanna {
 			});
 		}
 
-		// Schedule times are music steps relative to the start of Chapter 5.
+		// サンプル
 		constexpr bool enableGravityCherrySample = true;
 		if constexpr (enableGravityCherrySample) {
 			timeline.at(100, [&]() {
@@ -38,6 +36,7 @@ namespace Iwanna {
 				instances.instanceDestroy(spiralID);
 			});
 		}
+
 		timeline.at(0, [&]() {
 			manager.fadeOut(0);
 		});
