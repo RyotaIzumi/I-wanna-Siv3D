@@ -48,7 +48,9 @@ namespace Iwanna {
 		});
 
 		timeline.at(40, [&]() {
-			manager.createCherry<ShootUpFiveCherryCh5>(400, 300);
+			for(int i = 0; i < 5; i++) {
+				manager.createCherry<ShootUpFiveCherryCh5>(64 + i * 112, 650);
+			}
 		});
 	}
 }

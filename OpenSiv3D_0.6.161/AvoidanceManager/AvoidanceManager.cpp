@@ -386,6 +386,7 @@ namespace Iwanna {
 		Print << U" Chapter : " << activeChapter;
 		
 		Print << U" Cherries Num : " << gameObjects.cherries.size();
+		Print << U" Cursor Pos : " << Cursor::Pos();
 
 		/*
 		Print << U" Player Pos : " << player->pos;

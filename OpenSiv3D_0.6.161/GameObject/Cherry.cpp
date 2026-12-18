@@ -75,6 +75,10 @@ namespace Iwanna {
 			}
 		}
 
+		if (rotationSpeed != 0) {
+			textureAngle += Math::ToRadians(rotationSpeed);
+		}
+
 		if (speed != 0 || gravity != 0) {
 			calculateSpeed();
 			if (gravity != 0) {
@@ -122,6 +126,7 @@ namespace Iwanna {
 		canPlayerKillBeforeFullAlpha = settings.canPlayerKillBeforeFullAlpha;
 		manualCanPlayerKillControl = settings.manualCanPlayerKillControl;
 		depth = settings.depth;
+		rotationSpeed = settings.rotationSpeed;
 		setScale(settings.scale);
 		alpha = Clamp(settings.alpha, 0.0, 1.0);
 		setAppearanceEffect(settings.appearanceEffect, settings.appearanceDuration);
