@@ -20,14 +20,14 @@ namespace Iwanna {
 		}
 
 		// サンプル
-		constexpr bool enableGravityCherrySample = true;
+		constexpr bool enableGravityCherrySample = false;
 		if constexpr (enableGravityCherrySample) {
 			timeline.at(100, [&]() {
 				manager.createCherry<ObjGravityCherry>(400, 300);
 			});
 		}
 
-		constexpr bool enableSpiralSample = true;
+		constexpr bool enableSpiralSample = false;
 		if constexpr (enableSpiralSample) {
 			timeline.at(100, [&]() {
 				spiralID = instances.instanceCreate<ObjSpiral>(400, 160);
@@ -41,9 +41,14 @@ namespace Iwanna {
 			manager.fadeOut(0);
 		});
 
+		// step 30
 		timeline.at(revealStep, [&]() {
 			manager.fadeIn(fadeSteps);
 			manager.flash(fadeSteps, ColorF{ 1, 1, 1,0.6 });
+		});
+
+		timeline.at(40, [&]() {
+			manager.createCherry<ShootUpFiveCherryCh5>(400, 300);
 		});
 	}
 }

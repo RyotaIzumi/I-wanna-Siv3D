@@ -46,7 +46,6 @@ namespace Iwanna {
 		double vspeed;
 		double speed;
 		double direction; // 移動方向
-		double gravity;
 		double alpha = 1.0;
 		double depth = 0.0;
 

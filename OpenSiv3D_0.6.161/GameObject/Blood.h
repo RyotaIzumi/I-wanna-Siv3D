@@ -12,6 +12,7 @@ namespace Iwanna {
 		int32 hitBoxSize = 2;
 		double speed = 10;
 		double direction = 0;
+		double gravity = 0.4;
 
 	public:
 		bool isStop = false;//消去用フラグ

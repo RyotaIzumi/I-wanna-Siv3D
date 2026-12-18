@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "../../GameObject/GameObject.h"
 #include "InstanceID.h"
 #include "../../GameObject/Cherry.h"
@@ -42,7 +42,7 @@ namespace Iwanna {
 		GameInstance() {
 			type = ObjectType::Instance;
 			pos = Vec2{ 0, 0 };
-			hspeed = vspeed = speed = direction = gravity = 0.0;
+			hspeed = vspeed = speed = direction = 0.0;
 		}
 
 		GameInstance(const GameInstance&) = delete;

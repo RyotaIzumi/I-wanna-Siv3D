@@ -60,6 +60,9 @@ namespace Iwanna {
 		double speed = 0;
 		double dir = 0;
 
+		double gravity = 0.0;
+		double gravityDir = 0;
+
 		bool isDelete = false;//消去用フラグ
 		bool isOutOfScreen = false;//画面外判定用フラグ
 

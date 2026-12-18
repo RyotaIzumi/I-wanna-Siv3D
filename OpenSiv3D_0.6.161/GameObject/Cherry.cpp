@@ -34,6 +34,7 @@ namespace Iwanna {
 		dir = 0.0;
 		direction = 0.0;
 		gravity = 0.0;
+		gravityDir = 0.0;
 		textureAngle = 0.0;
 		age = 0;
 		appearanceElapsed = 0;
@@ -74,17 +75,31 @@ namespace Iwanna {
 			}
 		}
 
-		if (speed != 0) {
+		if (speed != 0 || gravity != 0) {
 			calculateSpeed();
+			if (gravity != 0) {
+				const double rad = Math::ToRadians(gravityDir);
+				hspeed += gravity * Math::Cos(rad);
+				vspeed -= gravity * Math::Sin(rad);
+
+				// Carry the accelerated velocity into the next Step.
+				speed = std::hypot(hspeed, vspeed);
+				if (speed > 0) {
+					dir = Math::ToDegrees(Atan2(-vspeed, hspeed));
+					if (dir < 0) dir += 360.0;
+				}
+			}
 
 			// 位置更新
 			pos.x += hspeed;
 			pos.y += vspeed;
 		}
+
 		updateAppearanceEffect();
 		if (!manualCanPlayerKillControl) {
 			canPlayerKill = canPlayerKillAtFullAlpha && (canPlayerKillBeforeFullAlpha || alpha >= 1.0);
 		}
+
 		// 当たり判定位置更新
 		hitBox->setPos(pos);
 		if(canDeleteOutOfScreen) checkOutOfScreen();

@@ -1,11 +1,37 @@
 // Standalone test with Cherry, HitBox, ObjGravityCherry, ObjOpeningSight and InstanceManager.
 #include "../InstanceSystem/InstanceManager.h"
-#include "../Chapter5/Chapter5Objects/Cherries/ObjGravityCherry.h"
+#include "../Chapter5/Chapter5Objects/Cherries/Sample/ObjGravityCherry.h"
 #include "../Chapter5/Chapter5Objects/ObjOpeningSight.h"
 #include <cassert>
 
 namespace {
 	using namespace Iwanna;
+	void testGravity() {
+		Cherry shot;
+		shot.reset({ 400, 300 }, {});
+		shot.speed = 10;
+		shot.dir = 90;
+		shot.gravity = 0.8;
+		shot.gravityDir = 270;
+		for (int t = 1; t <= 24; ++t) {
+			shot.update();
+			assert(Abs(shot.pos.x - 400) < 1e-8);
+			assert(Abs(shot.pos.y - (300 - 10 * t + 0.4 * t * (t + 1))) < 1e-8);
+			assert(shot.hitBox->getCenterPos() == shot.pos);
+		}
+		assert(shot.vspeed > 0);
+		shot.reset({ 400, 300 }, {});
+		shot.update();
+		assert(shot.pos == Vec2(400, 300));
+		shot.gravity = 1;
+		shot.update();
+		shot.update();
+		assert(shot.pos == Vec2(403, 300));
+		shot.gravity = 0;
+		shot.update();
+		assert(shot.pos == Vec2(405, 300));
+	}
+
 	void testOpeningSights() {
 		InstanceManager manager;
 		std::vector<std::unique_ptr<Cherry>> shots;
@@ -70,6 +96,7 @@ namespace {
 void Main() {}
 
 int main() {
+	testGravity();
 	testOpeningSights();
 	Cherry a, b;
 	const Cherry::Settings settings{ .scriptFactory = &makeCherryScript<Probe> };
