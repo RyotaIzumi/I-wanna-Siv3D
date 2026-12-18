@@ -4,6 +4,8 @@
 #include "../Sprite/SpriteSystem.h"
 #include "../Global.h"
 #include "GameObject.h"
+#include "CherryScript.h"
+#include <variant>
 
 namespace Iwanna {
 	enum class CherryEffect {
@@ -31,13 +33,14 @@ namespace Iwanna {
 			int32 appearanceDuration = 30;
 			bool canPlayerKillBeforeFullAlpha = false;
 			bool manualCanPlayerKillControl = false;
+			CherryCallback (*scriptFactory)() = nullptr;
 		};
 
 	private:
 		//当たり判定サイズ(半径)
 		int32 hitBoxSize = 10;
 		int32 age = 0;
-		Behavior behavior;
+		std::variant<Behavior, CherryCallback> behavior;
 		String textureName = U"sprCherry";
 		ColorF color = Palette::White;
 		double scale = 1.0;
@@ -62,7 +65,7 @@ namespace Iwanna {
 
 		Cherry();
 		void reset(const Vec2& newPos, const Settings& settings);
-		void deactivate();
+		void deactivate(bool notifyDestroy = true);
 
 		void update() override;
 		void draw() const override;

@@ -260,6 +260,8 @@ namespace Iwanna {
 			Cherry::Settings settings;
 			settings.behavior = Chapter5CherryBehaviors::makeLinear(speed, angle);
 			createCherry(Vec2{ x, y }, settings);
+		}, [this](double x, double y, const Cherry::Settings& settings) {
+			createCherry(Vec2{ x, y }, settings);
 		} });
 
 		// ----- update関連 -----
@@ -682,8 +684,8 @@ namespace Iwanna {
 		return cherry;
 	}
 
-	void AvoidanceManager::recycleCherry(const std::shared_ptr<Cherry>& cherry) {
-		cherry->deactivate();
+	void AvoidanceManager::recycleCherry(const std::shared_ptr<Cherry>& cherry, bool notifyDestroy) {
+		cherry->deactivate(notifyDestroy);
 		constexpr size_t cherryPoolMaxInactiveCount = 2048;
 		if (inactiveCherries.size() < cherryPoolMaxInactiveCount) {
 			inactiveCherries << cherry;
@@ -692,7 +694,7 @@ namespace Iwanna {
 
 	void AvoidanceManager::recycleAllCherries() {
 		for (const auto& cherry : gameObjects.cherries) {
-			recycleCherry(cherry);
+			recycleCherry(cherry, false);
 		}
 		gameObjects.cherries.clear();
 		markDrawListDirty();

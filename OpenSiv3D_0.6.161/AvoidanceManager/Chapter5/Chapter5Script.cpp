@@ -1,5 +1,6 @@
 ﻿#include "Chapter5Script.h"
 #include "Chapter5Objects/ObjSpiral.h"
+#include "Chapter5Objects/Cherries/ObjGravityCherry.h"
 #include "Chapter5Patterns.h"
 #include "../AvoidanceManager.h"
 
@@ -38,7 +39,14 @@ namespace Iwanna {
 		}
 
 		// Schedule times are music steps relative to the start of Chapter 5.
-		constexpr bool enableSpiralSample = false;
+		constexpr bool enableGravityCherrySample = true;
+		if constexpr (enableGravityCherrySample) {
+			timeline.at(100, [&]() {
+				manager.createCherry<ObjGravityCherry>(400, 300);
+			});
+		}
+
+		constexpr bool enableSpiralSample = true;
 		if constexpr (enableSpiralSample) {
 			timeline.at(100, [&]() {
 				spiralID = instances.instanceCreate<ObjSpiral>(400, 160);

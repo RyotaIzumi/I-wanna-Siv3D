@@ -1,6 +1,7 @@
 #pragma once
 #include "../../GameObject/GameObject.h"
 #include "InstanceID.h"
+#include "../../GameObject/Cherry.h"
 namespace Iwanna {
 	class InstanceManager;
 
@@ -30,6 +31,11 @@ namespace Iwanna {
 		void instanceDestroy();
 		void instanceDestroy(InstanceID target);
 		template<class T> InstanceID instanceCreate(double px, double py);
+		void createCherry(double px, double py, const Cherry::Settings& settings);
+		template<class T>
+		void createCherry(double px, double py) {
+			createCherry(px, py, Cherry::Settings{ .scriptFactory = &makeCherryScript<T> });
+		}
 		void createCherry(double px, double py, double bulletSpeed, double angle);
 	public:
 		GameInstance() {

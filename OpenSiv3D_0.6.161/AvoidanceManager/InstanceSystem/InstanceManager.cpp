@@ -8,6 +8,10 @@ namespace Iwanna {
 		owner->instanceDestroy(target);
 	}
 
+	void GameInstance::createCherry(double px, double py, const Cherry::Settings& settings) {
+		owner->context->createScriptedCherry(px, py, settings);
+	}
+
 	void GameInstance::createCherry(double px, double py, double bulletSpeed, double angle) {
 		owner->context->createCherry(px, py, bulletSpeed, angle);
 	}

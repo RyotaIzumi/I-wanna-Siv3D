@@ -1039,4 +1039,17 @@
       <Filter>Source Files\Chapter5\Chapter5Objects</Filter>
     </ClCompile>
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="GameObject\CherryScript.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <Filter Include="Header Files\Chapter5\Chapter5Objects\Cherries" />
+    <ClInclude Include="AvoidanceManager\Chapter5\Chapter5Objects\Cherries\ObjGravityCherry.h">
+      <Filter>Header Files\Chapter5\Chapter5Objects\Cherries</Filter>
+    </ClInclude>
+    <Filter Include="Source Files\Chapter5\Chapter5Objects\Cherries" />
+    <ClCompile Include="AvoidanceManager\Chapter5\Chapter5Objects\Cherries\ObjGravityCherry.cpp">
+      <Filter>Source Files\Chapter5\Chapter5Objects\Cherries</Filter>
+    </ClCompile>
+  </ItemGroup>
 </Project>

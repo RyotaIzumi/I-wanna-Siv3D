@@ -138,7 +138,7 @@ namespace Iwanna {
 		void addPeripheryBlockSettings(Array<BlockPlacement>& blocks) const;
 		void addFloorBlockSettings(Array<BlockPlacement>& blocks, Vec2 basePos) const;
 		std::shared_ptr<Cherry> acquireCherry(const Vec2& pos, const Cherry::Settings& settings);
-		void recycleCherry(const std::shared_ptr<Cherry>& cherry);
+		void recycleCherry(const std::shared_ptr<Cherry>& cherry, bool notifyDestroy = true);
 		void recycleAllCherries();
 		void markDrawListDirty();
 		void rebuildDrawListIfNeeded() const;
@@ -196,6 +196,10 @@ namespace Iwanna {
 		Array<std::shared_ptr<Block>> getBlocks();
 		std::shared_ptr<Miku> getMiku();
 
+		template<class T>
+		void createCherry(double x, double y) {
+			createCherry(Vec2{ x, y }, Cherry::Settings{ .scriptFactory = &makeCherryScript<T> });
+		}
 		void createCherry(std::shared_ptr<Cherry> cherry);
 		void createCherry(const Vec2& pos, const Cherry::Settings& settings);
 		std::function<std::shared_ptr<Cherry>()> makeCherryFactory(const Cherry::Settings& settings);

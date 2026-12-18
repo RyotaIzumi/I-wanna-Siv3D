@@ -496,4 +496,9 @@
     <ClInclude Include="AvoidanceManager\Chapter5\Chapter5Objects\ObjSpiral.h" />
     <ClCompile Include="AvoidanceManager\Chapter5\Chapter5Objects\ObjSpiral.cpp" />
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="GameObject\CherryScript.h" />
+    <ClInclude Include="AvoidanceManager\Chapter5\Chapter5Objects\Cherries\ObjGravityCherry.h" />
+    <ClCompile Include="AvoidanceManager\Chapter5\Chapter5Objects\Cherries\ObjGravityCherry.cpp" />
+  </ItemGroup>
 </Project>

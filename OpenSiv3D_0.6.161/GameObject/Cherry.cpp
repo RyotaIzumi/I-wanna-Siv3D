@@ -48,9 +48,14 @@ namespace Iwanna {
 		applySettings(settings);
 	}
 
-	void Cherry::deactivate() {
+	void Cherry::deactivate(bool notifyDestroy) {
+		if (notifyDestroy) {
+			if (auto* callback = std::get_if<CherryCallback>(&behavior)) {
+				(*callback)(*this, CherryEvent::Destroy);
+			}
+		}
 		// Behavior が保持する controller / state を、プール待機中は解放する。
-		behavior = nullptr;
+		behavior = Behavior{};
 		isDelete = false;
 		GameObject::isDelete = false;
 		isOutOfScreen = false;
@@ -58,8 +63,15 @@ namespace Iwanna {
 	}
 
 	void Cherry::update() {
-		if (behavior) {
-			behavior(*this, age);
+		if (auto* legacy = std::get_if<Behavior>(&behavior)) {
+			if (*legacy) (*legacy)(*this, age);
+		}
+		else {
+			if (!isDelete) std::get<CherryCallback>(behavior)(*this, CherryEvent::Step);
+			if (isDelete) {
+				canPlayerKill = false;
+				return;
+			}
 		}
 
 		if (speed != 0) {
@@ -89,7 +101,7 @@ namespace Iwanna {
 	void Cherry::applySettings(const Settings& settings) {
 		textureName = settings.textureName;
 		color = settings.color;
-		behavior = settings.behavior;
+		if (!settings.scriptFactory) behavior = settings.behavior;
 		canDeleteOutOfScreen = settings.canDeleteOutOfScreen;
 		canPlayerKillAtFullAlpha = settings.canPlayerKill;
 		canPlayerKillBeforeFullAlpha = settings.canPlayerKillBeforeFullAlpha;
@@ -103,6 +115,11 @@ namespace Iwanna {
 		}
 		else {
 			canPlayerKill = settings.canPlayerKill;
+		}
+		if (settings.scriptFactory) {
+			behavior = settings.scriptFactory();
+			std::get<CherryCallback>(behavior)(*this, CherryEvent::Create);
+			hitBox->setPos(pos);
 		}
 	}
 
