@@ -37,6 +37,7 @@ namespace Iwanna {
 		pending.clear();
 		for (auto& obj : active) {
 			obj->owner = this;
+			obj->musicStep = frame.musicStep;
 			if (!obj->created && !obj->isDelete) {
 				obj->created = true;
 				obj->create();

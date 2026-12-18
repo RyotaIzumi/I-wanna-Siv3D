@@ -29,18 +29,6 @@ namespace Iwanna::Chapter5Patterns {
 		return result;
 	}
 
-	void drawSight(int32 localStep, const SightSettings& sight) {
-		const double alpha = sight.opacityAt(localStep);
-		if (alpha <= 0.0) return;
-		const int32 age = localStep - sight.startStep;
-		const auto& style = sight.style;
-		const int32 pulseAge = sight.pulseStep ? localStep - *sight.pulseStep : -1;
-		const double pulse = pulseAge < 0 ? 0.0 : 1.0 - applyEasing(EasingMoveType::EaseOut,
-			pulseAge / static_cast<double>(Max(style.pulseDurationStep, 1)));
-		drawSniperSightAt(style, sight.positionAt(localStep), sight.centerColor.value_or(sight.color),
-			1.0 + (style.pulseScale - 1.0) * pulse, age, alpha, -1, sight.rotation);
-	}
-
 	void spawnRadial(AvoidanceManager& manager, const Vec2& origin, const RadialSettings& settings) {
 		for (int32 i = 0; i < settings.count; ++i) {
 			const double angle = settings.angleOffset + 360.0 * i / settings.count;

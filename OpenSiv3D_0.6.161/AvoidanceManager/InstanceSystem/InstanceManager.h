@@ -12,9 +12,9 @@ namespace Iwanna {
 		std::uint64_t generation = 1, nextIndex = 1;
 		const InstanceContext* context = nullptr;
 	public:
-		template<class T>
-		InstanceID instanceCreate(double x, double y) {
-			auto obj = std::make_unique<T>();
+		template<class T, class... Args>
+		InstanceID instanceCreate(double x, double y, Args&&... args) {
+			auto obj = std::make_unique<T>(std::forward<Args>(args)...);
 			const InstanceID result{ nextIndex++, generation };
 			GameInstance& base = *obj;
 			base.id = result;

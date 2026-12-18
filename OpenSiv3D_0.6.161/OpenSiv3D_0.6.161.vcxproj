@@ -501,4 +501,9 @@
     <ClInclude Include="AvoidanceManager\Chapter5\Chapter5Objects\Cherries\ObjGravityCherry.h" />
     <ClCompile Include="AvoidanceManager\Chapter5\Chapter5Objects\Cherries\ObjGravityCherry.cpp" />
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="AvoidanceManager\Chapter5\Chapter5Objects\ObjOpeningSight.h" />
+    <ClCompile Include="AvoidanceManager\Chapter5\Chapter5Objects\ObjOpeningSight.cpp" />
+    <ClInclude Include="AvoidanceManager\Chapter5\Chapter5Objects\Cherries\ObjSightCherry.h" />
+  </ItemGroup>
 </Project>

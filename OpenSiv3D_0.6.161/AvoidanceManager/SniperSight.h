@@ -152,19 +152,19 @@ namespace Iwanna {
 		return pos;
 	}
 
-	inline void drawSniperSightAt(const SniperSightStyle& settings,
+	template<class Emit>
+	inline void forEachSightPoint(Emit&& emit, const SniperSightStyle& settings,
 		const Vec2& center,
 		const ColorF& centerColor,
 		double sizeRate,
 		int32 localStep,
-		double alphaRate, int32 stopStep, Optional<double> angleOverride = none) {
+		double alphaRate, int32 stopStep, Optional<double> angleOverride) {
 
 		const double appearanceRate = Iwanna::applyEasing(
 			Iwanna::EasingMoveType::EaseOut,
 			localStep / static_cast<double>(Max(settings.appearanceStep, 1)));
 		const double visibleRadius = settings.radius * appearanceRate * sizeRate;
 		const double lineRadius = (settings.radius + settings.crossExtend) * appearanceRate * sizeRate;
-		const auto texture = TextureAsset(settings.textureName);
 		const int32 activeLocalStep = (0 <= stopStep)
 			? Min(localStep, stopStep)
 			: localStep;
@@ -189,7 +189,7 @@ namespace Iwanna {
 		for (int32 i = 0; i < settings.circleCherryCount; ++i) {
 			const double angle = 6.283185307179586 * i / Max(settings.circleCherryCount, 1) + rotation;
 			const Vec2 pos = center + Vec2{ Math::Cos(angle), Math::Sin(angle) } * visibleRadius;
-			texture.scaled(settings.outerScale).drawAt(pos, outerColor);
+			emit(pos, settings.outerScale, outerColor);
 		}
 
 		for (double offset = -(settings.radius + settings.crossExtend); offset <= settings.radius + settings.crossExtend; offset += settings.crossSpacing) {
@@ -199,11 +199,23 @@ namespace Iwanna {
 
 			const double visibleOffset = offset * appearanceRate * sizeRate;
 			if (Abs(visibleOffset) <= lineRadius) {
-				texture.scaled(settings.crossScale).drawAt(center + rotate(Vec2{ visibleOffset, 0.0 }), crossColor);
-				texture.scaled(settings.crossScale).drawAt(center + rotate(Vec2{ 0.0, visibleOffset }), crossColor);
+				emit(center + rotate(Vec2{ visibleOffset, 0.0 }), settings.crossScale, crossColor);
+				emit(center + rotate(Vec2{ 0.0, visibleOffset }), settings.crossScale, crossColor);
 			}
 		}
 
-		texture.scaled(settings.centerScale * sizeRate).drawAt(center, visibleCenterColor);
+		emit(center, settings.centerScale * sizeRate, visibleCenterColor);
+	}
+
+	inline void drawSniperSightAt(const SniperSightStyle& settings,
+		const Vec2& center,
+		const ColorF& centerColor,
+		double sizeRate,
+		int32 localStep,
+		double alphaRate, int32 stopStep, Optional<double> angleOverride = none) {
+		const auto texture = TextureAsset(settings.textureName);
+		forEachSightPoint([&](const Vec2& pos, double scale, const ColorF& color) {
+			texture.scaled(scale).drawAt(pos, color);
+		}, settings, center, centerColor, sizeRate, localStep, alphaRate, stopStep, angleOverride);
 	}
 }

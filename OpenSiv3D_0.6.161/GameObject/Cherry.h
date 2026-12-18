@@ -33,7 +33,7 @@ namespace Iwanna {
 			int32 appearanceDuration = 30;
 			bool canPlayerKillBeforeFullAlpha = false;
 			bool manualCanPlayerKillControl = false;
-			CherryCallback (*scriptFactory)() = nullptr;
+			std::function<CherryCallback()> scriptFactory;
 		};
 
 	private:

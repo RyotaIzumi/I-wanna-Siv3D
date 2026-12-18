@@ -1,10 +1,44 @@
-// Standalone test with Cherry, HitBox, ObjGravityCherry and InstanceManager.
+// Standalone test with Cherry, HitBox, ObjGravityCherry, ObjOpeningSight and InstanceManager.
 #include "../InstanceSystem/InstanceManager.h"
 #include "../Chapter5/Chapter5Objects/Cherries/ObjGravityCherry.h"
+#include "../Chapter5/Chapter5Objects/ObjOpeningSight.h"
 #include <cassert>
 
 namespace {
 	using namespace Iwanna;
+	void testOpeningSights() {
+		InstanceManager manager;
+		std::vector<std::unique_ptr<Cherry>> shots;
+		InstanceContext frame;
+		frame.createScriptedCherry = [&](double x, double y, const Cherry::Settings& settings) {
+			shots.push_back(std::make_unique<Cherry>());
+			shots.back()->reset({ x, y }, settings);
+		};
+		InstanceID first;
+		for (int t = 0; t <= 100; ++t) {
+			if (t == 0 || t == 10 || t == 20) {
+				SniperSight sight{ t, { 400, 304 }, { 560, 304 }, Palette::Red, 10 };
+				auto id = manager.instanceCreate<ObjOpeningSight>(400, 304, sight, 30);
+				if (!t) first = id;
+			}
+			frame.musicStep = Global::startStep_Chapter5 + t;
+			manager.update(frame);
+			assert(shots.size() == (t < 10 ? 105u : t < 20 ? 210u : 315u));
+			for (auto& shot : shots) {
+				shot->update();
+				assert(!shot->canPlayerKill && !shot->isOutOfScreen && !shot->isDelete);
+			}
+			if (t == 30) assert(shots[104]->pos.x == 560);
+			if (t == 90) assert(Abs(shots[104]->pos.x) < 1e-6);
+		}
+		manager.instanceDestroy(first);
+		manager.update(frame);
+		for (size_t i = 0; i < shots.size(); ++i) {
+			shots[i]->update();
+			assert(shots[i]->isDelete == (i < 105));
+		}
+	}
+
 	int destroyed = 0;
 
 	struct Probe : CherryScript {
@@ -36,6 +70,7 @@ namespace {
 void Main() {}
 
 int main() {
+	testOpeningSights();
 	Cherry a, b;
 	const Cherry::Settings settings{ .scriptFactory = &makeCherryScript<Probe> };
 	a.reset({ 10, 20 }, settings);

@@ -10,7 +10,6 @@ namespace Iwanna {
 
 		Array<SightSettings> makeSightRing(const Vec2& center, double radius,
 			int32 startStep, int32 stagger, int32 moveSteps, const Array<ColorF>& colors);
-		void drawSight(int32 localStep, const SightSettings& sight);
 
 		struct RadialSettings {
 			int32 count = 12;

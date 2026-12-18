@@ -262,7 +262,7 @@ namespace Iwanna {
 			createCherry(Vec2{ x, y }, settings);
 		}, [this](double x, double y, const Cherry::Settings& settings) {
 			createCherry(Vec2{ x, y }, settings);
-		} });
+		}, step });
 
 		// ----- update関連 -----
 		auto& player = gameObjects.player;
@@ -442,12 +442,12 @@ namespace Iwanna {
 			drawChapter1OpeningFade();
 			drawChapter1SniperSights();
 			instances.draw();
-			if (activeChapter == 5 && step >= Global::startStep_Chapter5 + Chapter5Script::openingEnd) {
-				chapter5Script.draw(step - Global::startStep_Chapter5);
-			}
+
 
 			for (auto* obj : sortedDrawList) {
 				if (chapter2SatBarrageFrontDepth <= obj->getDepth()) {
+					if (activeChapter == 5 && step < Global::startStep_Chapter5 + Chapter5Script::openingEnd
+						&& obj->getDepth() == Chapter5Script::sightDepth) continue;
 					if (obj->type == ObjectType::Cherry
 						&& !obj->getBroadRect().intersects(cherryVisibleArea)) {
 						continue;
@@ -519,7 +519,9 @@ namespace Iwanna {
 		drawLayer(screenFade, EasingMoveType::EaseInOut);
 		// Show the opening sights above black and below the flash until the fade ends.
 		if (activeChapter == 5 && step < Global::startStep_Chapter5 + Chapter5Script::openingEnd) {
-			chapter5Script.draw(step - Global::startStep_Chapter5);
+			for (const auto* obj : sortedDrawList) {
+				if (obj->getDepth() == Chapter5Script::sightDepth) obj->draw();
+			}
 		}
 		drawLayer(screenFlash, EasingMoveType::EaseOut);
 	}

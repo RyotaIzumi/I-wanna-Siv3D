@@ -15,13 +15,18 @@ namespace Iwanna {
 	using CherryCallback = std::function<void(Cherry&, CherryEvent)>;
 
 	template<class T>
-	CherryCallback makeCherryScript() {
-		return [script = T{}](Cherry& self, CherryEvent event) mutable {
+	CherryCallback bindCherryScript(T script) {
+		return [script = std::move(script)](Cherry& self, CherryEvent event) mutable {
 			switch (event) {
 			case CherryEvent::Create: script.create(self); break;
 			case CherryEvent::Step: script.step(self); break;
 			case CherryEvent::Destroy: script.destroy(self); break;
 			}
 		};
+	}
+
+	template<class T>
+	CherryCallback makeCherryScript() {
+		return bindCherryScript(T{});
 	}
 }

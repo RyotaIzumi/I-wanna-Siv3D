@@ -1,6 +1,7 @@
 #pragma once
 #include "../InstanceSystem/InstanceID.h"
 #include "Chapter5Patterns.h"
+#include "../../GameObject/GameObject.h"
 
 namespace Iwanna {
 	class AvoidanceManager;
@@ -10,13 +11,13 @@ namespace Iwanna {
 	// Owns the chapter schedule; patterns and individual movement live elsewhere.
 	class Chapter5Script {
 		InstanceID spiralID;
-		Array<Chapter5Patterns::SightSettings> sights;
+		Array<Chapter5Patterns::SightSettings> openingSights;
 	public:
 		static constexpr int32 revealStep = 30;
 		static constexpr int32 fadeSteps = 8;
 		static constexpr int32 openingEnd = revealStep + fadeSteps;
 		void reset();
-		void draw(int32 localStep) const;
+		static constexpr double sightDepth = DrawDepth::Player + 11.0;
 		void update(AvoidanceManager& manager, const Timeline& timeline, InstanceManager& instances);
 	};
 }

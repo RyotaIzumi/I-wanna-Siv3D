@@ -18,6 +18,7 @@ namespace Iwanna {
 
 	protected:
 		InstanceID id;
+		int32 musicStep = 0;
 		// Keep script coordinates bound to GameObject::pos.
 		double& x = pos.x;
 		double& y = pos.y;
