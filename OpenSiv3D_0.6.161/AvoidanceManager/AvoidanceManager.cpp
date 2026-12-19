@@ -313,7 +313,12 @@ namespace Iwanna {
 		for (auto& b : bullets) {
 			b->update();
 		}
+		bool hasLateCherries = false;
 		for (auto& c : cherries) {
+			if (c->updateAfterPlayer) {
+				hasLateCherries = true;
+				continue;
+			}
 			c->update();
 		}
 
@@ -335,6 +340,11 @@ namespace Iwanna {
 		}
 		player->onCollision(*miku);
 		player->updateLate();
+		if (hasLateCherries) {
+			for (auto& c : cherries) {
+				if (c->updateAfterPlayer) c->update();
+			}
+		}
 
 		//血のブロックに対する衝突
 		if (!bloods.isEmpty()) {

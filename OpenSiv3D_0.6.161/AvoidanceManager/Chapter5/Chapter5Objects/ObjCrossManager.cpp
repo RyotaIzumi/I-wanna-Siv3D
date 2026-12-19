@@ -1,4 +1,4 @@
-#include "ObjCrossManager.h"
+﻿#include "ObjCrossManager.h"
 #include "ObjOpeningSight.h"
 
 namespace Iwanna {
@@ -11,7 +11,7 @@ namespace Iwanna {
 		if (age == 0) {
 			int32 source = 0;
 			instances.forEachActive<ObjOpeningSight>([&](const ObjOpeningSight& sight) {
-				fireCross(sight.center(), source++, 5, 15, 3, none, 1.2, crossAim);
+				fireCross(sight.center(), source++, 5, 15, 3, none, 1.0, crossAim);
 			});
 		}
 

@@ -15,7 +15,7 @@ namespace Iwanna {
 	void Chapter5Script::update(AvoidanceManager& manager, const Timeline& timeline, InstanceManager& instances) {
 		for (const auto& sight : openingSights) {
 			timeline.at(sight.startStep, [&]() {
-				instances.instanceCreate<ObjOpeningSight>(sight.from.x, sight.from.y, sight, firstCrossBarrageStep);
+				instances.instanceCreate<ObjOpeningSight>(sight.from.x, sight.from.y, sight, firstCrossBarrageStep, manager.getPlayer());
 			});
 		}
 
@@ -30,6 +30,7 @@ namespace Iwanna {
 			manager.flash(fadeSteps, ColorF{ 1, 1, 1,0.6 });
 		});
 
+		// 十字段1,
 		timeline.at(firstCrossBarrageStep, [&]() {
 			for(int i = 0; i < 5; i++) {
 				manager.createCherry<ShootUpFiveCherryCh5>(64 + i * 112, 650);
@@ -51,6 +52,9 @@ namespace Iwanna {
 
 			const auto player = manager.getPlayer();
 			if (player) instances.instanceCreate<ObjCrossManager>(player->pos.x, player->pos.y, instances, CrossAim::AtPlayer);
+			instances.forEachActive<ObjOpeningSight>([](const ObjOpeningSight& sight) {
+				sight.fadeOutPlayerLine(20);
+			});
 		});
 	}
 }

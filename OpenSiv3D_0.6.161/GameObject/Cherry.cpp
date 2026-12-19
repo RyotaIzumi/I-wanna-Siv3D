@@ -127,6 +127,7 @@ namespace Iwanna {
 		manualCanPlayerKillControl = settings.manualCanPlayerKillControl;
 		depth = settings.depth;
 		rotationSpeed = settings.rotationSpeed;
+		updateAfterPlayer = settings.updateAfterPlayer && !settings.canPlayerKill;
 		setScale(settings.scale);
 		alpha = Clamp(settings.alpha, 0.0, 1.0);
 		setAppearanceEffect(settings.appearanceEffect, settings.appearanceDuration);

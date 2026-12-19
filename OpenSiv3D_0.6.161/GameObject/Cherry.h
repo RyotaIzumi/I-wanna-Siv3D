@@ -35,6 +35,7 @@ namespace Iwanna {
 			bool manualCanPlayerKillControl = false;
 			std::function<CherryCallback()> scriptFactory;
 			double rotationSpeed = 0.0;
+			bool updateAfterPlayer = false;
 		};
 
 	private:
@@ -65,6 +66,7 @@ namespace Iwanna {
 		double gravityDir = 0;
 
 		double rotationSpeed = 0.0;
+		bool updateAfterPlayer = false;
 
 		bool isDelete = false;//消去用フラグ
 		bool isOutOfScreen = false;//画面外判定用フラグ
