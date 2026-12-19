@@ -512,7 +512,9 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AvoidanceManager\Chapter5\Chapter5Objects\ObjOpeningSight.h" />
+    <ClInclude Include="AvoidanceManager\Chapter5\Chapter5Objects\ObjCrossManager.h" />
     <ClCompile Include="AvoidanceManager\Chapter5\Chapter5Objects\ObjOpeningSight.cpp" />
+    <ClCompile Include="AvoidanceManager\Chapter5\Chapter5Objects\ObjCrossManager.cpp" />
     <ClInclude Include="AvoidanceManager\Chapter5\Chapter5Objects\Cherries\ObjSightCherry.h" />
   </ItemGroup>
 </Project>

@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "../InstanceSystem/InstanceID.h"
 #include "Chapter5Patterns.h"
 #include "../../GameObject/GameObject.h"
@@ -14,6 +14,7 @@ namespace Iwanna {
 		Array<Chapter5Patterns::SightSettings> openingSights;
 	public:
 		static constexpr int32 revealStep = 30;
+		static constexpr int32 firstCrossBarrageStep = 40;
 		static constexpr int32 fadeSteps = 8;
 		static constexpr int32 openingEnd = revealStep + fadeSteps;
 		void reset();

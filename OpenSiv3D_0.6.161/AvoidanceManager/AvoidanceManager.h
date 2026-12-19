@@ -191,6 +191,9 @@ namespace Iwanna {
 			int32 durationStep = 18,
 			double frequency = 0.85);
 
+		void setPlayerFrozen(bool value, PlayerFreezeLevel level = PlayerFreezeLevel::InputOnly) {
+			if (auto player = getPlayer()) player->setFrozen(value, level);
+		}
 		std::shared_ptr<Player> getPlayer();
 		Array<std::shared_ptr<Cherry>> getCherries();
 		Array<std::shared_ptr<Block>> getBlocks();

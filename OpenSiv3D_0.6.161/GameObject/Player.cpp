@@ -4,8 +4,6 @@
 
 namespace Iwanna{
 	Player::Player() {
-		frozen = false; //操作を受け付けるかどうか
-		frozen2 = false; //↑の予備
 		jump = 8.5; //１段目ジャンプ力
 		jump2 = 7; //２段目ジャンプ力
 		djump = true; //２段ジャンプできるかどうか
@@ -39,18 +37,30 @@ namespace Iwanna{
 		vspeed = 0.0;
 	}
 
+	void Player::setFrozen(bool value, PlayerFreezeLevel level) {
+		const bool wasFull = freezeLevel == PlayerFreezeLevel::Full;
+		if (value) freezeLevel = level;
+		else freezeLevel.reset();
+
+		const bool full = freezeLevel == PlayerFreezeLevel::Full;
+		if (wasFull == full || isDead) return;
+		if (full) spriteSystem.stopAnimation();
+		else spriteSystem.resumeAnimation();
+	}
+
 	void Player::update() {
 		update(ReplayInputFrame::FromCurrentInput());
 	}
 
 	void Player::update(const ReplayInputFrame& input) {
+		if (freezeLevel == PlayerFreezeLevel::Full) return;
 
 		hspeed = 0.0;
 		isChanedActionWait = false;
 
 		if (isDead) return;
 
-		if (!frozen) {
+		if (!freezeLevel) {
 			if (input.leftPressed) playerMoveLeft();
 			if (input.rightPressed) playerMoveRight();
 			if (input.shootDown) playerShoot();
@@ -84,6 +94,8 @@ namespace Iwanna{
 	}
 
 	void Player::updateLate() {
+		if (freezeLevel == PlayerFreezeLevel::Full) return;
+
 		// 移動
 		pos.x += hspeed;
 		pos.y += vspeed;
@@ -156,6 +168,7 @@ namespace Iwanna{
 	void Player::onCollision(GameObject& other) {
 		// ブロック衝突
 		if (other.type == ObjectType::Block) {
+			if (freezeLevel == PlayerFreezeLevel::Full) return;
 
 			auto* block = dynamic_cast<Block*>(&other);
 			if (!block->getHasCollide())return;

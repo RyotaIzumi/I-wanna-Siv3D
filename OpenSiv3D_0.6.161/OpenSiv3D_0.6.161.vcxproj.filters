@@ -1056,7 +1056,13 @@
     <ClInclude Include="AvoidanceManager\Chapter5\Chapter5Objects\ObjOpeningSight.h">
       <Filter>Header Files\Chapter5\Chapter5Objects</Filter>
     </ClInclude>
+    <ClInclude Include="AvoidanceManager\Chapter5\Chapter5Objects\ObjCrossManager.h">
+      <Filter>Header Files\Chapter5\Chapter5Objects</Filter>
+    </ClInclude>
     <ClCompile Include="AvoidanceManager\Chapter5\Chapter5Objects\ObjOpeningSight.cpp">
+      <Filter>Source Files\Chapter5\Chapter5Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="AvoidanceManager\Chapter5\Chapter5Objects\ObjCrossManager.cpp">
       <Filter>Source Files\Chapter5\Chapter5Objects</Filter>
     </ClCompile>
     <ClInclude Include="AvoidanceManager\Chapter5\Chapter5Objects\Cherries\ObjSightCherry.h">

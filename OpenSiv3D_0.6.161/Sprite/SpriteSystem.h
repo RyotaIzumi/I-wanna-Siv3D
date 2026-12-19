@@ -45,6 +45,9 @@ namespace Iwanna {
 		void stopAnimation() {
 			stopwatch.pause();
 		}
+		void resumeAnimation() {
+			stopwatch.start();
+		}
 		bool getIsFinishedAnimation() const { return isFinishedAnimation; };//非ループ時、animation再生が終わったかどうかを取得
 	};
 }

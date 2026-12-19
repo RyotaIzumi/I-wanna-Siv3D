@@ -24,6 +24,14 @@ namespace Iwanna {
 			return result;
 		}
 
+		template<class T, class F>
+		void forEachActive(F&& visit) const {
+			for (const auto& obj : active) {
+				if (obj->isDelete || !obj->created) continue;
+				if (const auto* match = dynamic_cast<const T*>(obj.get())) visit(*match);
+			}
+		}
+
 		void instanceDestroy(InstanceID id);
 		void update(const InstanceContext& frame);
 		void draw() const;

@@ -13,6 +13,7 @@ namespace Iwanna {
 		void step() override;
 
 	public:
+		const Vec2& center() const { return pos; }
 		ObjOpeningSight(const SniperSight& settings, int32 revealStep)
 			: sight(settings), reveal(revealStep) {}
 	};

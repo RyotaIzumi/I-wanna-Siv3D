@@ -15,30 +15,13 @@ namespace Iwanna {
 	void Chapter5Script::update(AvoidanceManager& manager, const Timeline& timeline, InstanceManager& instances) {
 		for (const auto& sight : openingSights) {
 			timeline.at(sight.startStep, [&]() {
-				instances.instanceCreate<ObjOpeningSight>(sight.from.x, sight.from.y, sight, revealStep);
-			});
-		}
-
-		// サンプル
-		constexpr bool enableGravityCherrySample = false;
-		if constexpr (enableGravityCherrySample) {
-			timeline.at(100, [&]() {
-				manager.createCherry<ObjGravityCherry>(400, 300);
-			});
-		}
-
-		constexpr bool enableSpiralSample = false;
-		if constexpr (enableSpiralSample) {
-			timeline.at(100, [&]() {
-				spiralID = instances.instanceCreate<ObjSpiral>(400, 160);
-			});
-			timeline.at(300, [&]() {
-				instances.instanceDestroy(spiralID);
+				instances.instanceCreate<ObjOpeningSight>(sight.from.x, sight.from.y, sight, firstCrossBarrageStep);
 			});
 		}
 
 		timeline.at(0, [&]() {
 			manager.fadeOut(0);
+			manager.setPlayerFrozen(true, PlayerFreezeLevel::Full);
 		});
 
 		// step 30
@@ -47,10 +30,27 @@ namespace Iwanna {
 			manager.flash(fadeSteps, ColorF{ 1, 1, 1,0.6 });
 		});
 
-		timeline.at(40, [&]() {
+		timeline.at(firstCrossBarrageStep, [&]() {
 			for(int i = 0; i < 5; i++) {
 				manager.createCherry<ShootUpFiveCherryCh5>(64 + i * 112, 650);
 			}
+
+			const auto player = manager.getPlayer();
+			if (player) instances.instanceCreate<ObjCrossManager>(player->pos.x, player->pos.y, instances, CrossAim::AtPlayer);
+
+			manager.setPlayerFrozen(false);
+		});
+
+		timeline.at(firstCrossBarrageStep + 12, [&]() {
+
+			const auto player = manager.getPlayer();
+			if (player) instances.instanceCreate<ObjCrossManager>(player->pos.x, player->pos.y, instances, CrossAim::Offset45);
+		});
+
+		timeline.at(firstCrossBarrageStep + 24, [&]() {
+
+			const auto player = manager.getPlayer();
+			if (player) instances.instanceCreate<ObjCrossManager>(player->pos.x, player->pos.y, instances, CrossAim::AtPlayer);
 		});
 	}
 }
